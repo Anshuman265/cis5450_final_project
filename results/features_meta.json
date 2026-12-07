@@ -1,0 +1,21 @@
+{
+  "rdkit_version": "2024.03.5",
+  "n_descriptors": 210,
+  "morgan_bits": 2048,
+  "morgan_radius": 2,
+  "include_chirality": false,
+  "datasets": {
+    "A": {
+      "n_rows": 204607,
+      "n_compounds": 139179,
+      "n_kinases": 563,
+      "n_features": 2821
+    },
+    "B": {
+      "n_rows": 141864,
+      "n_compounds": 93141,
+      "n_kinases": 563,
+      "n_features": 2821
+    }
+  }
+}
