@@ -21,6 +21,7 @@ and more than half of the overstatement is leakage.
 - [Engineering notes](#engineering-notes)
 - [Limitations](#limitations)
 - [Next steps](#next-steps)
+- [Data source](#data-source)
 
 ---
 
@@ -142,20 +143,29 @@ known kinases better without transferring to new ones.
 
 | Path | Contents |
 |---|---|
-| `CIS5450_DataEng_EDA_Modeling_Final.ipynb` | Main notebook: data pipeline, EDA, analysis, discussion |
-| `modal_kinase.py` | Features, splits, models and GPU training |
-| `data/processed/` | Processed datasets and splits |
-| `results/` | Per-fit metrics and analysis tables |
-| `data_eng.ipynb`, `data_eng_updated.ipynb` | Earlier working versions |
+| `kinase_generalization.ipynb` | Main notebook: data pipeline, EDA, modeling, analysis, discussion |
+| `modal_kinase.py` | Features, splits, models and distributed GPU training |
+| `results/` | Per-fit metrics and analysis tables from the full run |
+| `CIS_5450_Project_Difficulty_Topics_FILLED.ipynb` | Course difficulty-topics write-up |
+
+`data/` is not tracked. The notebook downloads the processed datasets on first run and caches
+them there.
 
 ## Running it
 
 ### Analysis (no GPU)
 
-Open the main notebook in Jupyter or Colab and choose **Restart and run all**. It needs
-`numpy`, `pandas`, `scikit-learn` and `matplotlib`. It loads the processed data, downloading it
-if absent, and uses saved training results that are also embedded in the notebook.
-It does not retrain the models.
+Open `kinase_generalization.ipynb` in Jupyter or Colab and choose **Restart and run all**.
+It takes roughly 15 minutes end to end and needs no GPU.
+
+Requirements: `numpy`, `pandas`, `scipy`, `scikit-learn`, `matplotlib` and `rdkit`, plus
+`torch` and `xgboost` for the training demo in section 11b. Colab has all but `rdkit` and
+`xgboost` preinstalled, and the notebook installs those two itself if they are missing.
+
+On first run the setup cell downloads two things: the processed datasets from the shared
+archive, and the cached per-fit metrics from `results/` in this repository. Both are skipped if
+the files are already present. By default the notebook analyses the saved results rather than
+retraining; the training code, a full-retraining switch and a small demo are in section 11b.
 
 ### Training (Modal GPUs)
 

@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Downloaded or regenerated at run time (see README)
+data/
+figures/
+analog_aggregation_final.png
+analog_cluster_distribution_final.png
+pIC50_boxplot_final.png
+scaffold_distribution_final.png
+results/h3_descriptors.csv
+results/h3_results.csv
+results/h3_within_kinase.csv
+results/h1_classification_results.csv
+
+# Local Modal credentials
+.modal.toml
+
+# Course videos (kept locally, not in the repo)
+*.mp4
